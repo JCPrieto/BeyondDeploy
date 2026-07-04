@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 - 2026-07-04
+
+- Eliminacion de la dependencia obsoleta `javax.xml.bind:jaxb-api`, que ya no se usaba en el codigo ni en tests.
+- Ampliacion de tests unitarios para utilidades de configuracion, cifrado y descargas de GitHub Releases.
+- Limpieza del README para retirar el ToDo de actualizacion de `xml.bind`, ya resuelto mediante eliminacion de la
+  dependencia innecesaria.
+
 ## 1.1.0 - 2026-06-23
 
 - Migracion de la integracion con Amazon S3 al AWS SDK for Java 2.x, incluyendo clientes `S3Client`/`S3AsyncClient`,

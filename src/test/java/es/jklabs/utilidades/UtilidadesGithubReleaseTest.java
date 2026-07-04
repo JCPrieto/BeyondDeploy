@@ -8,6 +8,7 @@ import org.junit.rules.TemporaryFolder;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.util.Arrays;
 import java.util.Collections;
 
 import static org.junit.Assert.*;
@@ -32,6 +33,20 @@ public class UtilidadesGithubReleaseTest {
     }
 
     @Test
+    public void parseReleaseJsonIgnoraCamposDesconocidos() throws Exception {
+        String json = "{"
+                + "\"url\":\"https://api.example.com/releases/1\","
+                + "\"tag_name\":\"v3.4.5\","
+                + "\"assets\":[{\"url\":\"https://api.example.com/assets/1\",\"name\":\"app.zip\",\"browser_download_url\":\"https://example.com/app.zip\"}]"
+                + "}";
+
+        GitHubRelease release = UtilidadesGithubRelease.parseReleaseJson(json);
+
+        assertEquals("v3.4.5", release.getTagName());
+        assertEquals("app.zip", release.getAssets().getFirst().getName());
+    }
+
+    @Test
     public void seleccionaAssetEsperado() {
         GitHubAsset asset = new GitHubAsset();
         asset.setName("BeyondDeploy-2.0.0.zip");
@@ -46,10 +61,45 @@ public class UtilidadesGithubReleaseTest {
     }
 
     @Test
+    public void seleccionaAssetZipDeAplicacionSiNoHayNombreExacto() {
+        GitHubAsset tar = new GitHubAsset();
+        tar.setName("source.tar.gz");
+        GitHubAsset appZip = new GitHubAsset();
+        appZip.setName("beyonddeploy-linux.zip");
+        GitHubRelease release = new GitHubRelease();
+        release.setAssets(Arrays.asList(tar, appZip));
+
+        GitHubAsset seleccionado = UtilidadesGithubRelease.seleccionarAsset(release, "9.9.9");
+
+        assertSame(appZip, seleccionado);
+    }
+
+    @Test
+    public void seleccionaPrimerZipGenericoComoFallback() {
+        GitHubAsset tar = new GitHubAsset();
+        tar.setName("source.tar.gz");
+        GitHubAsset zip = new GitHubAsset();
+        zip.setName("release.zip");
+        GitHubRelease release = new GitHubRelease();
+        release.setAssets(Arrays.asList(tar, zip));
+
+        GitHubAsset seleccionado = UtilidadesGithubRelease.seleccionarAsset(release, "9.9.9");
+
+        assertSame(zip, seleccionado);
+    }
+
+    @Test
     public void comparaVersiones() {
         assertEquals(1, UtilidadesGithubRelease.compararVersiones("1.2.4", "1.2.3"));
         assertEquals(0, UtilidadesGithubRelease.compararVersiones("1.2.3", "1.2.3"));
         assertEquals(-1, UtilidadesGithubRelease.compararVersiones("1.2.2", "1.2.3"));
+    }
+
+    @Test
+    public void comparaVersionesConPrefijosYSufijos() {
+        assertEquals(0, UtilidadesGithubRelease.compararVersiones("v1.2.3-beta", "1.2.3"));
+        assertEquals(1, UtilidadesGithubRelease.compararVersiones("1.10.0", "1.9.9"));
+        assertEquals(0, UtilidadesGithubRelease.compararVersiones("1.2", "1.2.0"));
     }
 
     @Test

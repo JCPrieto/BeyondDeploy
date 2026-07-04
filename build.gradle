@@ -6,7 +6,7 @@ plugins {
 }
 
 group 'es.jklabs.desktop'
-version = project.findProperty('appVersion') ?: '1.1.0'
+version = project.findProperty('appVersion') ?: '1.1.1'
 def appVersion = project.version.toString()
 
 java {
@@ -50,7 +50,6 @@ dependencies {
     implementation 'software.amazon.awssdk:s3-transfer-manager:2.46.15'
     implementation 'org.apache.commons:commons-lang3:3.20.0'
     implementation 'commons-io:commons-io:2.21.0'
-    implementation 'javax.xml.bind:jaxb-api:2.3.1'
     implementation 'org.slf4j:slf4j-simple:2.0.17'
     implementation 'net.java.dev.jna:jna:5.18.1'
     implementation 'net.java.dev.jna:jna-platform:5.18.1'
