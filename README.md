@@ -26,11 +26,6 @@ Aplicación de uso interno de la empresa BeBeyond para copiar archivos dentro de
     * Apache Commons Lang http://commons.apache.org/proper/commons-lang
     * Apache Commons IO http://commons.apache.org/proper/commons-io
     * two-slices https://github.com/sshtools/two-slices
-    
-### ToDo ###
-
-* Actualizar librería xml.bind
-* Integración con EC2 para crear, parar o reiniciar maquinas, así como ejecutar sentencias de comando via SSH.
 
 ### Changelog ###
 
