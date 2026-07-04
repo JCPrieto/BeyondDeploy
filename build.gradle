@@ -6,7 +6,7 @@ plugins {
 }
 
 group 'es.jklabs.desktop'
-version = project.findProperty('appVersion') ?: '1.1.0'
+version = project.findProperty('appVersion') ?: '1.1.1'
 def appVersion = project.version.toString()
 
 java {
