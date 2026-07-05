@@ -17,7 +17,7 @@ public class SecureStorageUI extends JDialog {
     @Serial
     private static final long serialVersionUID = 6421120324107728751L;
 
-    private final SecureStorageManager storageManager;
+    private final transient SecureStorageManager storageManager;
     private final ProviderTableModel tableModel;
 
     public SecureStorageUI(JFrame owner) {
