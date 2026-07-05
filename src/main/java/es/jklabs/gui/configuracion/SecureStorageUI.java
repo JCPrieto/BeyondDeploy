@@ -154,9 +154,7 @@ public class SecureStorageUI extends JDialog {
                 boolean enabled = (Boolean) aValue;
                 SecureStorageManager.UpdateResult result = storageManager.updateProviderConfigInternal(info.getType(),
                         enabled, info.getPriority());
-                if (reaload(result)) {
-                    return;
-                }
+                reaload(result);
                 return;
             }
             if (columnIndex == 2) {
@@ -171,19 +169,18 @@ public class SecureStorageUI extends JDialog {
             }
         }
 
-        private boolean reaload(SecureStorageManager.UpdateResult result) {
+        private void reaload(SecureStorageManager.UpdateResult result) {
             if (!result.isApplied()) {
                 JOptionPane.showMessageDialog(null, Mensajes.getMensaje(result.getErrorKey()),
                         Mensajes.getMensaje(ALMACENAMIENTO_SEGURO_TITULO), JOptionPane.WARNING_MESSAGE);
                 reload();
-                return true;
+                return;
             }
             if (result.hasPriorityTie()) {
                 JOptionPane.showMessageDialog(null, Mensajes.getMensaje("almacenamiento.seguro.validacion.prioridad.empate"),
                         Mensajes.getMensaje(ALMACENAMIENTO_SEGURO_TITULO), JOptionPane.WARNING_MESSAGE);
             }
             reload();
-            return false;
         }
 
         @Override
