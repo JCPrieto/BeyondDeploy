@@ -225,19 +225,6 @@ public class MainUI extends JFrame {
         }
     }
 
-    private void programarOcultado() {
-        detenerOcultado();
-        progressHideTimer = new Timer(1500, e -> {
-            if (progressBar != null) {
-                progressBar.setVisible(false);
-                progressBar.setValue(0);
-                progressBar.setString("Listo");
-            }
-        });
-        progressHideTimer.setRepeats(false);
-        progressHideTimer.start();
-    }
-
     private class UiProgressHandler implements UtilidadesS3.ProgressHandler {
         @Override
         public void onStart(String accion, String nombre) {
@@ -291,5 +278,19 @@ public class MainUI extends JFrame {
                 programarOcultado();
             });
         }
+
+        private void programarOcultado() {
+            detenerOcultado();
+            progressHideTimer = new Timer(1500, e -> {
+                if (progressBar != null) {
+                    progressBar.setVisible(false);
+                    progressBar.setValue(0);
+                    progressBar.setString("Listo");
+                }
+            });
+            progressHideTimer.setRepeats(false);
+            progressHideTimer.start();
+        }
+
     }
 }
