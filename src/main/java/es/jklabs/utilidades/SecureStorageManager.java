@@ -10,6 +10,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.io.Serial;
+import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,7 +19,7 @@ import java.security.SecureRandom;
 import java.util.*;
 import java.util.List;
 
-public class SecureStorageManager {
+public class SecureStorageManager implements Serializable {
 
     static final String REF_PREFIX = "ref:";
     private static final String VAULT_FILE = "credentials-config.json";
@@ -26,6 +28,8 @@ public class SecureStorageManager {
     private static final int TAG_BITS = 128;
     private static final int KEY_LEN = 32;
     private static final String SERVICE = "BeyondDeploy";
+    @Serial
+    private static final long serialVersionUID = 6297819523030539854L;
     private static SecureStorageManager instance;
     private final ObjectMapper mapper;
     private final Path baseDir;

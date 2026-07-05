@@ -18,7 +18,7 @@ public class SecureStorageUI extends JDialog {
     private static final long serialVersionUID = 6421120324107728751L;
     public static final String ALMACENAMIENTO_SEGURO_TITULO = "almacenamiento.seguro.titulo";
 
-    private final transient SecureStorageManager storageManager;
+    private final SecureStorageManager storageManager;
     private final ProviderTableModel tableModel;
 
     public SecureStorageUI(JFrame owner) {
@@ -89,6 +89,8 @@ public class SecureStorageUI extends JDialog {
 
     private static class ProviderTableModel extends AbstractTableModel {
 
+        @Serial
+        private static final long serialVersionUID = 3517567899583031887L;
         private final SecureStorageManager storageManager;
         private final List<SecureStorageManager.ProviderInfo> data = new ArrayList<>();
 
