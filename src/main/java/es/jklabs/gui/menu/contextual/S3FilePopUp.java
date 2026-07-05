@@ -13,6 +13,7 @@ import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ExecutionException;
 
 public class S3FilePopUp extends JPopupMenu {
 
@@ -94,7 +95,10 @@ public class S3FilePopUp extends JPopupMenu {
                     paginas.add(pagina);
                     paginaActual = 0;
                     reconstruirMenu(jmVersiones, iconDownload, iconPapelera);
-                } catch (Exception e) {
+                } catch (ExecutionException e) {
+                    Logger.error("cargar.versiones", e);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
                     Logger.error("cargar.versiones", e);
                 } finally {
                     cargando = false;
@@ -132,7 +136,10 @@ public class S3FilePopUp extends JPopupMenu {
                         paginaActual = paginas.size() - 1;
                     }
                     reconstruirMenu(jmVersiones, iconDownload, iconPapelera);
-                } catch (Exception e) {
+                } catch (ExecutionException e) {
+                    Logger.error("cargar.versiones", e);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
                     Logger.error("cargar.versiones", e);
                 } finally {
                     cargando = false;

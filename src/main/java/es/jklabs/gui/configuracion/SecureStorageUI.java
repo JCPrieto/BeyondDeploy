@@ -16,12 +16,13 @@ public class SecureStorageUI extends JDialog {
 
     @Serial
     private static final long serialVersionUID = 6421120324107728751L;
+    public static final String ALMACENAMIENTO_SEGURO_TITULO = "almacenamiento.seguro.titulo";
 
     private final SecureStorageManager storageManager;
     private final ProviderTableModel tableModel;
 
     public SecureStorageUI(JFrame owner) {
-        super(owner, Mensajes.getMensaje("almacenamiento.seguro.titulo"), true);
+        super(owner, Mensajes.getMensaje(ALMACENAMIENTO_SEGURO_TITULO), true);
         this.storageManager = SecureStorageManager.getInstance();
         this.tableModel = new ProviderTableModel(storageManager);
         construirUI();
@@ -73,7 +74,7 @@ public class SecureStorageUI extends JDialog {
         JButton recuperar = new JButton(Mensajes.getMensaje("almacenamiento.seguro.recuperar.password"));
         recuperar.addActionListener(e -> JOptionPane.showMessageDialog(this,
                 Mensajes.getMensaje("almacenamiento.seguro.recuperar.no.disponible"),
-                Mensajes.getMensaje("almacenamiento.seguro.titulo"), JOptionPane.INFORMATION_MESSAGE));
+                Mensajes.getMensaje(ALMACENAMIENTO_SEGURO_TITULO), JOptionPane.INFORMATION_MESSAGE));
         buttons.add(limpiar);
         buttons.add(cambiar);
         buttons.add(recuperar);
@@ -88,6 +89,8 @@ public class SecureStorageUI extends JDialog {
 
     private static class ProviderTableModel extends AbstractTableModel {
 
+        @Serial
+        private static final long serialVersionUID = 3517567899583031887L;
         private final SecureStorageManager storageManager;
         private final List<SecureStorageManager.ProviderInfo> data = new ArrayList<>();
 
@@ -151,9 +154,7 @@ public class SecureStorageUI extends JDialog {
                 boolean enabled = (Boolean) aValue;
                 SecureStorageManager.UpdateResult result = storageManager.updateProviderConfigInternal(info.getType(),
                         enabled, info.getPriority());
-                if (reaload(result)) {
-                    return;
-                }
+                reaload(result);
                 return;
             }
             if (columnIndex == 2) {
@@ -168,19 +169,18 @@ public class SecureStorageUI extends JDialog {
             }
         }
 
-        private boolean reaload(SecureStorageManager.UpdateResult result) {
+        private void reaload(SecureStorageManager.UpdateResult result) {
             if (!result.isApplied()) {
                 JOptionPane.showMessageDialog(null, Mensajes.getMensaje(result.getErrorKey()),
-                        Mensajes.getMensaje("almacenamiento.seguro.titulo"), JOptionPane.WARNING_MESSAGE);
+                        Mensajes.getMensaje(ALMACENAMIENTO_SEGURO_TITULO), JOptionPane.WARNING_MESSAGE);
                 reload();
-                return true;
+                return;
             }
             if (result.hasPriorityTie()) {
                 JOptionPane.showMessageDialog(null, Mensajes.getMensaje("almacenamiento.seguro.validacion.prioridad.empate"),
-                        Mensajes.getMensaje("almacenamiento.seguro.titulo"), JOptionPane.WARNING_MESSAGE);
+                        Mensajes.getMensaje(ALMACENAMIENTO_SEGURO_TITULO), JOptionPane.WARNING_MESSAGE);
             }
             reload();
-            return false;
         }
 
         @Override

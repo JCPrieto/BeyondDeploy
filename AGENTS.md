@@ -33,8 +33,8 @@ Note: the wrapper targets Gradle 9; use JDK 21+ to run Gradle tasks reliably.
 - Resources: add new i18n keys to `src/main/resources/i18n/mensajes.properties` (and errors to `errores.properties`).
 - S3 integration uses AWS SDK for Java 2.x (`software.amazon.awssdk.*`) and `S3TransferManager`; do not add new AWS SDK
   v1 (`com.amazonaws.*`) usage.
-- Desktop notifications are centralized in `es.jklabs.gui.utilidades.Growls` via `two-slices`; do not call
-  `SystemTray`, `TrayIcon`, or `notify-send` directly.
+- Desktop notifications are centralized in `es.jklabs.gui.utilidades.Growls` via `two-slices` with `dbus-java` support
+  for native Linux notifications; do not call `SystemTray`, `TrayIcon`, or `notify-send` directly.
 
 ## Testing Guidelines
 
@@ -51,6 +51,7 @@ Note: the wrapper targets Gradle 9; use JDK 21+ to run Gradle tasks reliably.
 
 - Do not commit credentials. If you must change `src/main/resources/json/*.json`, coordinate key rotation and document
   the impact in the PR.
+- Pin third-party GitHub Actions in workflows to a full commit SHA, especially release/publishing actions.
 - For automated `.deb` publication to APT, configure `APT_REPO_DISPATCH_TOKEN` secret (repo dispatch permission on apt
   repo)
   and optional vars `APT_REPO_OWNER` / `APT_REPO_NAME`.

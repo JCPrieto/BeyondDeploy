@@ -26,6 +26,7 @@ Aplicación de uso interno de la empresa BeBeyond para copiar archivos dentro de
     * Apache Commons Lang http://commons.apache.org/proper/commons-lang
     * Apache Commons IO http://commons.apache.org/proper/commons-io
     * two-slices https://github.com/sshtools/two-slices
+    * dbus-java https://github.com/hypfvieh/dbus-java (notificaciones de escritorio nativas en Linux)
 
 ### Changelog ###
 

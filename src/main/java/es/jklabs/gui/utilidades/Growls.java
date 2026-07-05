@@ -5,11 +5,14 @@ import es.jklabs.utilidades.Constantes;
 import es.jklabs.utilidades.Logger;
 import es.jklabs.utilidades.Mensajes;
 
+import javax.swing.*;
 import java.net.URL;
 
 public class Growls {
 
     private static final int TIMEOUT_SECONDS = 5;
+    private static URL notificationIcon;
+    private static boolean initialized;
 
     private Growls() {
 
@@ -44,26 +47,44 @@ public class Growls {
     }
 
     public static void init() {
-        URL icon = Growls.class.getClassLoader().getResource("img/icons/s3-bucket.png");
+        notificationIcon = Growls.class.getResource("/img/icons/s3-bucket.png");
         ToasterSettings settings = new ToasterSettings()
                 .setAppName(Constantes.NOMBRE_APP)
                 .setTimeout(TIMEOUT_SECONDS);
-        if (icon != null) {
-            settings.setDefaultImage(icon);
+        if (notificationIcon != null) {
+            settings.setDefaultImage(notificationIcon);
         }
         ToasterFactory.setSettings(settings);
+        initialized = true;
     }
 
     private static void mostrarNotificacion(ToastType tipo, String titulo, String cuerpo) {
+        if (!initialized) {
+            init();
+        }
         try {
-            Toast.builder()
+            ToastBuilder builder = Toast.builder()
                     .type(tipo)
                     .title(titulo)
                     .content(cuerpo)
-                    .timeout(TIMEOUT_SECONDS)
-                    .toast();
-        } catch (ToasterException | IllegalStateException e) {
+                    .timeout(TIMEOUT_SECONDS);
+            if (notificationIcon != null) {
+                builder.icon(notificationIcon);
+            }
+            builder.toast();
+        } catch (RuntimeException e) {
             Logger.error("mostrar.notificacion", e);
+            JOptionPane.showMessageDialog(null, cuerpo, titulo, toMessageType(tipo));
         }
+    }
+
+    private static int toMessageType(ToastType tipo) {
+        if (tipo == ToastType.ERROR) {
+            return JOptionPane.ERROR_MESSAGE;
+        }
+        if (tipo == ToastType.WARNING) {
+            return JOptionPane.WARNING_MESSAGE;
+        }
+        return JOptionPane.INFORMATION_MESSAGE;
     }
 }

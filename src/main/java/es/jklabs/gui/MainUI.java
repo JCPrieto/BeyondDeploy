@@ -18,6 +18,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.Serial;
 import java.util.Objects;
+import java.util.concurrent.ExecutionException;
 
 public class MainUI extends JFrame {
 
@@ -125,7 +126,10 @@ public class MainUI extends JFrame {
                         menu.revalidate();
                         menu.repaint();
                     }
-                } catch (Exception e) {
+                } catch (ExecutionException e) {
+                    Logger.error("consultar.nueva.version", e);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
                     Logger.error("consultar.nueva.version", e);
                 }
             }
@@ -221,19 +225,6 @@ public class MainUI extends JFrame {
         }
     }
 
-    private void programarOcultado() {
-        detenerOcultado();
-        progressHideTimer = new Timer(1500, e -> {
-            if (progressBar != null) {
-                progressBar.setVisible(false);
-                progressBar.setValue(0);
-                progressBar.setString("Listo");
-            }
-        });
-        progressHideTimer.setRepeats(false);
-        progressHideTimer.start();
-    }
-
     private class UiProgressHandler implements UtilidadesS3.ProgressHandler {
         @Override
         public void onStart(String accion, String nombre) {
@@ -287,5 +278,19 @@ public class MainUI extends JFrame {
                 programarOcultado();
             });
         }
+
+        private void programarOcultado() {
+            detenerOcultado();
+            progressHideTimer = new Timer(1500, e -> {
+                if (progressBar != null) {
+                    progressBar.setVisible(false);
+                    progressBar.setValue(0);
+                    progressBar.setString("Listo");
+                }
+            });
+            progressHideTimer.setRepeats(false);
+            progressHideTimer.start();
+        }
+
     }
 }
