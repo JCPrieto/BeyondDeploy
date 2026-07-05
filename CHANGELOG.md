@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.2 - 2026-07-05
+
+- Mejora de las notificaciones de escritorio con icono y nombre de aplicacion consistentes mediante `two-slices` y
+  soporte D-Bus nativo en Linux con `dbus-java`.
+- Inicializacion perezosa de `Growls` para que las notificaciones lanzadas desde tests o flujos parciales usen la
+  configuracion de `BeyondDeploy` y no los valores por defecto de la libreria.
+- Refactor del arranque de `BeyondDeploy` para separar la carga de configuracion de la creacion de ventanas, aumentando
+  la cobertura unitaria de las ramas de configuracion inicial, configuracion existente y error de carga.
+- Manejo mas preciso de `ExecutionException` e `InterruptedException` en consultas de nueva version y carga de versiones
+  de archivos S3, preservando correctamente el estado de interrupcion del hilo.
+- Refuerzos de mantenimiento y seguridad: acciones de release fijadas a SHA completo, actualizacion de Gradle Wrapper a
+  9.6.0 y actualizacion de Jackson, Commons IO, Mockito y plugin SonarQube.
+- Documentacion de `dbus-java` en README y dialogo "Acerca de".
+
 ## 1.1.1 - 2026-07-04
 
 - Eliminacion de la dependencia obsoleta `javax.xml.bind:jaxb-api`, que ya no se usaba en el codigo ni en tests.
